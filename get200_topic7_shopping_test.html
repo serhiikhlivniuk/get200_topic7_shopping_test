@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GET 200 · Book 1 · Topic 7 · Shopping</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f9;
+  --ink: #16181d;
+  --paper: #ffffff;
+  --rule: #dde3ee;
+  --teal: #0a6e5e;
+  --orange: #c4480a;
+  --blue: #1455a0;
+  --purple: #5e35b1;
+  --gold: #b8860b;
+  --red: #b01c1c;
+  --green: #1a7a3c;
+  --correct: #1a7a3c;
+  --wrong: #b01c1c;
+  --muted: #636a7a;
+  --r: 10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:80px;}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 12px rgba(0,0,0,.25);}
+.tb-title{font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;flex:1;letter-spacing:.05em;}
+.tb-title span{color:#ffd060;}
+.pt{display:flex;align-items:center;gap:10px;}
+.pt-track{width:130px;height:4px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden;}
+.pt-fill{height:100%;background:linear-gradient(90deg,var(--teal),#14c4a0);border-radius:4px;transition:width .4s;width:0;}
+.pt-lbl{font-size:11px;color:rgba(255,255,255,.55);white-space:nowrap;}
+.pt-lbl b{color:#fff;}
+
+/* HEADER */
+header{max-width:880px;margin:0 auto;padding:48px 20px 30px;border-bottom:3px solid var(--ink);}
+.eyebrow{font-family:'Unbounded',sans-serif;font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:12px;}
+h1{font-family:'Unbounded',sans-serif;font-size:clamp(24px,4vw,46px);font-weight:900;line-height:1.08;color:var(--ink);}
+h1 em{color:var(--teal);}
+.h-sub{margin-top:8px;font-size:14px;color:var(--muted);font-style:italic;}
+.meta-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+.chip{font-size:11px;color:var(--muted);font-weight:500;background:var(--paper);border:1px solid var(--rule);padding:4px 12px;border-radius:3px;}
+.chip b{color:var(--ink);}
+.book-note{margin-top:16px;padding:12px 16px;background:rgba(10,110,94,.07);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;font-size:13px;line-height:1.7;color:var(--ink);}
+.book-note strong{color:var(--teal);}
+
+/* MAIN */
+main{max-width:880px;margin:0 auto;padding:0 16px;}
+
+/* SECTION HEADER */
+.sh{margin:44px 0 0;padding:13px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:var(--r) var(--r) 0 0;color:#fff;}
+.sh.teal{background:var(--teal);}
+.sh.orange{background:var(--orange);}
+.sh.blue{background:var(--blue);}
+.sh.purple{background:var(--purple);}
+.sh.gold{background:var(--gold);}
+.sh.red{background:var(--red);}
+.sh.green{background:var(--green);}
+.sh.dark{background:#2a2d38;}
+.sn{font-family:'Unbounded',sans-serif;font-size:10px;font-weight:900;letter-spacing:.06em;color:rgba(255,255,255,.45);}
+.st{font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;flex:1;line-height:1.3;}
+.sb{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:3px;background:rgba(255,255,255,.18);color:#fff;white-space:nowrap;}
+
+.sec-body{background:var(--paper);border:1px solid var(--rule);border-top:none;border-radius:0 0 var(--r) var(--r);padding:20px;}
+.sd{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:18px;line-height:1.6;padding:10px 14px;background:rgba(0,0,0,.03);border-radius:6px;}
+
+/* Q CARD */
+.qc{border:1px solid var(--rule);border-radius:8px;padding:16px 18px;margin-bottom:10px;transition:border-color .2s;background:var(--bg);}
+.qc:focus-within{border-color:var(--teal);background:#fff;}
+.qn{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.qt{font-size:15px;line-height:1.65;margin-bottom:12px;}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:6px;}
+.opt{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;cursor:pointer;font-size:14px;background:#fff;transition:all .15s;user-select:none;}
+.opt:hover{background:#eef2ff;border-color:#c0c8e0;}
+.opt input[type="radio"]{display:none;}
+.od{width:16px;height:16px;border-radius:50%;border:2px solid #bbb;flex-shrink:0;position:relative;transition:all .15s;}
+.opt input:checked~.od{border-color:var(--teal);background:var(--teal);}
+.opt input:checked~.od::after{content:'';position:absolute;inset:3px;background:#fff;border-radius:50%;}
+.opt.correct{border-color:var(--correct);background:rgba(26,122,60,.07);}
+.opt.wrong{border-color:var(--wrong);background:rgba(176,28,28,.07);}
+.opt.correct .od{border-color:var(--correct);background:var(--correct);}
+.opt.wrong .od{border-color:var(--wrong);background:var(--wrong);}
+
+/* FILL */
+.fc{border:1px solid var(--rule);border-radius:8px;padding:16px 18px;margin-bottom:10px;background:var(--bg);}
+.fc:focus-within{background:#fff;}
+.ft{font-size:15px;line-height:2.4;}
+.fi{background:transparent;border:none;border-bottom:2px solid var(--teal);font-size:15px;font-family:'IBM Plex Sans',sans-serif;color:var(--teal);width:150px;outline:none;padding:0 6px;text-align:center;transition:border-color .2s;}
+.fi:focus{border-color:var(--blue);}
+.fi.correct{border-color:var(--correct);color:var(--correct);}
+.fi.wrong{border-color:var(--wrong);color:var(--wrong);}
+.fi-sm{width:90px;}
+.fi-lg{width:210px;}
+.fi-xl{width:270px;}
+
+/* TRANSLATION */
+.tc{border:1px solid var(--rule);border-radius:8px;padding:14px 18px;margin-bottom:9px;display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:start;background:var(--bg);}
+.tw{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;line-height:1.3;}
+.tw-pos{font-size:10px;color:var(--muted);font-weight:400;display:block;margin-top:3px;font-family:'IBM Plex Sans',sans-serif;font-style:italic;}
+.tri-wrap{display:flex;flex-direction:column;gap:4px;}
+.tri{background:#fff;border:1px solid var(--rule);border-radius:6px;font-size:14px;font-family:'IBM Plex Sans',sans-serif;color:var(--ink);padding:8px 12px;outline:none;transition:border-color .2s;width:100%;}
+.tri:focus{border-color:var(--teal);}
+.tri.correct{border-color:var(--correct);background:rgba(26,122,60,.05);}
+.tri.wrong{border-color:var(--wrong);background:rgba(176,28,28,.05);}
+.tr-fb{font-size:11.5px;display:none;margin-top:2px;}
+.tr-fb.show{display:block;}
+.tr-fb.ok{color:var(--correct);}
+.tr-fb.err{color:var(--wrong);}
+
+/* AI VOCAB */
+.vc{border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:8px;padding:16px 18px;margin-bottom:10px;position:relative;background:var(--bg);}
+.vc:focus-within{background:#fff;}
+.v-word{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;margin-bottom:2px;}
+.v-pos{font-size:11px;color:var(--muted);font-style:italic;margin-bottom:10px;}
+.v-prompt{font-size:13px;color:var(--muted);margin-bottom:7px;}
+.v-ta{width:100%;background:#fff;border:1px solid var(--rule);border-radius:6px;font-size:14px;font-family:'IBM Plex Sans',sans-serif;color:var(--ink);padding:10px 13px;resize:vertical;min-height:54px;outline:none;transition:border-color .2s;line-height:1.6;}
+.v-ta:focus{border-color:var(--gold);}
+.v-ta.correct{border-color:var(--correct);}
+.v-ta.wrong{border-color:var(--wrong);}
+.ai-b{position:absolute;top:12px;right:14px;font-size:9px;font-weight:700;letter-spacing:.08em;background:var(--gold);color:#fff;padding:2px 7px;border-radius:3px;text-transform:uppercase;}
+.ai-st{margin-top:8px;font-size:12px;padding:6px 10px;border-radius:5px;display:none;}
+.ai-st.chk{display:block;background:rgba(184,134,11,.1);color:#8a6008;}
+.ai-st.ok{display:block;background:rgba(26,122,60,.1);color:var(--correct);}
+.ai-st.err{display:block;background:rgba(176,28,28,.1);color:var(--wrong);}
+
+/* FEEDBACK */
+.fb{font-size:12.5px;margin-top:8px;padding:7px 11px;border-radius:5px;display:none;}
+.fb.show{display:block;}
+.fb.ok{background:rgba(26,122,60,.1);color:var(--correct);}
+.fb.err{background:rgba(176,28,28,.1);color:var(--wrong);}
+
+/* READING BOX */
+.rbox{background:linear-gradient(135deg,#fffef8,#f8f5e8);border:1.5px solid #e0d8b8;border-radius:var(--r);padding:22px 24px;margin-bottom:16px;}
+.rbox-title{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px;}
+.rbox-tag{font-size:11px;color:var(--muted);font-style:italic;margin-bottom:14px;}
+.rbox-text{font-size:14.5px;line-height:1.9;color:var(--ink);}
+.hl{background:#fff0b0;border-radius:3px;padding:1px 3px;font-weight:600;border-bottom:2px solid var(--gold);}
+
+/* WORD BANK */
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:14px;background:rgba(10,110,94,.05);border:1px dashed var(--teal);border-radius:8px;}
+.wb-word{background:#fff;border:1px solid var(--teal);color:var(--teal);font-size:13px;font-weight:600;padding:4px 12px;border-radius:20px;font-family:'Unbounded',sans-serif;}
+
+/* TRUE/FALSE */
+.tf-opts{display:flex;gap:8px;}
+.tf-opt{display:flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--rule);border-radius:6px;cursor:pointer;font-size:14px;background:#fff;transition:all .15s;}
+.tf-opt:hover{border-color:var(--teal);}
+.tf-opt input{display:none;}
+.tf-opt input:checked~span{color:var(--teal);font-weight:600;}
+.tf-opt.correct{border-color:var(--correct);background:rgba(26,122,60,.07);}
+.tf-opt.wrong{border-color:var(--wrong);background:rgba(176,28,28,.07);}
+
+/* STUDENT BOX */
+.sbox{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:24px;margin-top:36px;box-shadow:4px 4px 0 rgba(10,110,94,.15);}
+.sbox-title{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;margin-bottom:16px;}
+.srow{display:flex;gap:14px;flex-wrap:wrap;}
+.sf{display:flex;flex-direction:column;gap:5px;flex:1;min-width:180px;}
+.sl{font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+.si{background:var(--bg);border:1px solid var(--rule);border-radius:6px;font-size:15px;font-family:'IBM Plex Sans',sans-serif;color:var(--ink);padding:9px 13px;outline:none;transition:border-color .2s;}
+.si:focus{border-color:var(--teal);}
+#nwarn{display:none;font-size:12px;color:var(--wrong);margin-top:6px;}
+
+/* BUTTONS */
+.br{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
+.btn{font-family:'Unbounded',sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:13px 28px;border-radius:4px;border:none;cursor:pointer;transition:all .18s;}
+.btn-p{background:var(--teal);color:#fff;box-shadow:3px 3px 0 rgba(0,0,0,.15);}
+.btn-p:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(0,0,0,.2);}
+.btn-s{background:transparent;border:1.5px solid var(--rule);color:var(--muted);}
+.btn-s:hover{border-color:var(--ink);color:var(--ink);}
+
+/* RESULTS */
+#results{display:none;margin-top:36px;border-radius:var(--r);overflow:hidden;}
+.rt{background:var(--ink);color:#fff;padding:40px 24px;text-align:center;}
+.sc-big{font-family:'Unbounded',sans-serif;font-size:76px;font-weight:900;color:#ffd060;line-height:1;}
+.sc-sub{font-size:14px;color:rgba(255,255,255,.5);margin:4px 0 20px;}
+.rt-title{font-family:'Unbounded',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;}
+.rt-note{font-size:14px;color:rgba(255,255,255,.7);line-height:1.6;max-width:460px;margin:0 auto 24px;}
+.rg{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.rc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px 18px;min-width:88px;text-align:center;}
+.rc-n{font-family:'Unbounded',sans-serif;font-size:24px;font-weight:900;color:#ffd060;}
+.rc-l{font-size:10px;color:rgba(255,255,255,.45);margin-top:2px;}
+.sm-msg{display:none;margin-top:18px;font-size:13px;padding:10px 16px;border-radius:6px;}
+.sm-msg.sending{display:block;background:rgba(255,208,96,.15);color:#ffd060;}
+.sm-msg.sent{display:block;background:rgba(26,122,60,.15);color:#6ee0a0;}
+.sm-msg.error{display:block;background:rgba(176,28,28,.15);color:#f09090;}
+
+@media(max-width:580px){.tc{grid-template-columns:1fr;}.tf-opts{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-title">GET 200 · Book 1 · <span>Topic 7 — Shopping</span></div>
+  <div class="pt">
+    <div class="pt-track"><div class="pt-fill" id="pFill"></div></div>
+    <div class="pt-lbl"><b id="pCount">0</b> / <b id="pTotal">0</b></div>
+  </div>
+</div>
+
+<header>
+  <div class="eyebrow">GET 200 · Book 1 · Topic 7</div>
+  <h1><em>Shopping</em></h1>
+  <p class="h-sub">Vocabulary · Grammar · Translation · Reading · AI Word Check · Creative Tasks</p>
+  <div class="meta-row">
+    <div class="chip">📗 <b>GET 200 Book 1</b></div>
+    <div class="chip">⏱ <b>~60 min</b></div>
+    <div class="chip">🎯 <b>50 questions</b></div>
+    <div class="chip">🤖 <b>AI vocab check</b></div>
+    <div class="chip">📖 <b>Use your textbook</b></div>
+  </div>
+  <div class="book-note">
+    📖 <strong>Open your GET 200 Book 1 at Topic 7.</strong> You will need the vocabulary list on the last page of the topic, the reading text, and the grammar reference section to complete this test. Good luck!
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ PART 1 · VOCABULARY MCQ ══════════ -->
+<div class="sh teal">
+  <div class="sn">PART 01</div>
+  <div class="st">Vocabulary in Context — Choose the Right Word</div>
+  <div class="sb">10 pts</div>
+</div>
+<div class="sec-body">
+  <div class="sd">📖 Use your textbook vocabulary list. Choose the best word (a–d) to complete each sentence.</div>
+
+  <div class="qc" id="q1">
+    <div class="qn">Question 1</div>
+    <div class="qt">I wanted to buy those trainers, but they were ___ — the shop had sold them all.</div>
+    <div class="opts" data-correct="c">
+      <label class="opt"><input type="radio" name="q1" value="a"><span class="od"></span>on sale</label>
+      <label class="opt"><input type="radio" name="q1" value="b"><span class="od"></span>in stock</label>
+      <label class="opt"><input type="radio" name="q1" value="c"><span class="od"></span>out of stock</label>
+      <label class="opt"><input type="radio" name="q1" value="d"><span class="od"></span>on display</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="q2">
+    <div class="qn">Question 2</div>
+    <div class="qt">She found a great pair of jeans for only £8. What a ___!</div>
+    <div class="opts" data-correct="b">
+      <label class="opt"><input type="radio" name="q2" value="a"><span class="od"></span>discount</label>
+      <label class="opt"><input type="radio" name="q2" value="b"><span class="od"></span>bargain</label>
+      <label class="opt"><input type="radio" name="q2" value="c"><span class="od"></span>receipt</label>
+      <label class="opt"><input type="radio" name="q2" value="d"><span class="od"></span>refund</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="q3">
+    <div class="qn">Question 3</div>
+    <div class="qt">Always keep your ___ in case the item is faulty and you need to return it to the shop.</div>
+    <div class="opts" data-correct="a">
+      <label class="opt"><input type="radio" name="q3" value="a"><span class="od"></span>receipt</label>
+      <label class="opt"><input type="radio" name="q3" value="b"><span class="od"></span>label</label>
+      <label class="opt"><input type="radio" name="q3" value="c"><span class="od"></span>tag</label>
+      <label class="opt"><input type="radio" name="q3" value="d"><span class="od"></span>voucher</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="q4">
+    <div class="qn">Question 4</div>
+    <div class="qt">The dress didn't fit, so she took it back to the shop and asked for a ___.</div>
+    <div class="opts" data-correct="d">
+      <label class="opt"><input type="radio" name="q4" value="a"><span class="od"></span>bargain</label>
+      <label class="opt"><input type="radio" name="q4" value="b"><span class="od"></span>discount</label>
+      <label class="opt"><input type="radio" name="q4" value="c"><span class="od"></span>receipt</label>
+      <label class="opt"><input type="radio" name="q4" value="d"><span class="od"></span>refund</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="q5">
+    <div class="qn">Question 5</div>
+    <div class="qt">Can I ___ this jacket ___ before I buy it? I need to check the size.</div>
+    <div class="opts" data-correct="b">
+      <label class="opt"><input type="radio" name="q5" value="a"><span class="od"></span>put… on</label>
+      <label class="opt"><input type="radio" name="q5" value="b"><span class="od"></span>try… on</label>
+      <label class="opt"><input type="radio" name="q5" value="c"><span class="od"></span>take… off</label>
+      <label class="opt"><input type="radio" name="q5" value="d"><span class="od"></span>look… at</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="q6">
+    <div class="qn">Question 6</div>
+    <div class="qt">There was a long ___ at the checkout — we waited almost 15 minutes to pay.</div>
+    <div class="opts" data-correct="a">
+      <label class="opt"><input type="radio" name="q6" value="a"><span class="od"></span>queue</label>
+      <label class="opt"><input type="radio" name="q6" value="b"><span class="od"></span>row</label>
+      <label class="opt"><input type="radio" name="q6" value="c"><span class="od"></span>line</label>
+      <label class="opt"><input type="radio" name="q6" value="d"><span class="od"></span>crowd</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="q7">
+    <div class="qn">Question 7</div>
+    <div class="qt">He's been ___ for months to buy a new gaming laptop.</div>
+    <div class="opts" data-correct="c">
+      <label class="opt"><input type="radio" name="q7" value="a"><span class="od"></span>collecting up</label>
+      <label class="opt"><input type="radio" name="q7" value="b"><span class="od"></span>keeping up</label>
+      <label class="opt"><input type="radio" name="q7" value="c"><span class="od"></span>saving up</label>
+      <label class="opt"><input type="radio" name="q7" value="d"><span class="od"></span>putting up</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="q8">
+    <div class="qn">Question 8</div>
+    <div class="qt">My mum loves to walk around the shops and look at things without buying anything. She calls it ___.</div>
+    <div class="opts" data-correct="d">
+      <label class="opt"><input type="radio" name="q8" value="a"><span class="od"></span>online shopping</label>
+      <label class="opt"><input type="radio" name="q8" value="b"><span class="od"></span>impulse buying</label>
+      <label class="opt"><input type="radio" name="q8" value="c"><span class="od"></span>retail therapy</label>
+      <label class="opt"><input type="radio" name="q8" value="d"><span class="od"></span>window shopping</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="q9">
+    <div class="qn">Question 9</div>
+    <div class="qt">The trainers had a 30% ___ because of a Black Friday promotion.</div>
+    <div class="opts" data-correct="b">
+      <label class="opt"><input type="radio" name="q9" value="a"><span class="od"></span>bargain</label>
+      <label class="opt"><input type="radio" name="q9" value="b"><span class="od"></span>discount</label>
+      <label class="opt"><input type="radio" name="q9" value="c"><span class="od"></span>clearance</label>
+      <label class="opt"><input type="radio" name="q9" value="d"><span class="od"></span>refund</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="q10">
+    <div class="qn">Question 10</div>
+    <div class="qt">She prefers to buy ___ food — it's more expensive, but she says it's better for the environment.</div>
+    <div class="opts" data-correct="a">
+      <label class="opt"><input type="radio" name="q10" value="a"><span class="od"></span>organic</label>
+      <label class="opt"><input type="radio" name="q10" value="b"><span class="od"></span>branded</label>
+      <label class="opt"><input type="radio" name="q10" value="c"><span class="od"></span>processed</label>
+      <label class="opt"><input type="radio" name="q10" value="d"><span class="od"></span>second-hand</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+</div>
+
+<!-- ══════════ PART 2 · TRANSLATION ══════════ -->
+<div class="sh orange">
+  <div class="sn">PART 02</div>
+  <div class="st">Translation — Vocabulary from the Dictionary Page</div>
+  <div class="sb">10 pts</div>
+</div>
+<div class="sec-body">
+  <div class="sd">📖 Find these words in the vocabulary list / dictionary on the last page of Topic 7 in your textbook. Translate each word into Ukrainian.</div>
+
+  <div class="tc">
+    <div><div class="tw">bargain<span class="tw-pos">noun</span></div></div>
+    <div class="tri-wrap">
+      <input class="tri" data-answer="вигідна покупка,угода,знахідка" placeholder="переклад…">
+      <div class="tr-fb"></div>
+    </div>
+  </div>
+
+  <div class="tc">
+    <div><div class="tw">receipt<span class="tw-pos">noun</span></div></div>
+    <div class="tri-wrap">
+      <input class="tri" data-answer="чек,квитанція" placeholder="переклад…">
+      <div class="tr-fb"></div>
+    </div>
+  </div>
+
+  <div class="tc">
+    <div><div class="tw">refund<span class="tw-pos">noun</span></div></div>
+    <div class="tri-wrap">
+      <input class="tri" data-answer="повернення грошей,відшкодування" placeholder="переклад…">
+      <div class="tr-fb"></div>
+    </div>
+  </div>
+
+  <div class="tc">
+    <div><div class="tw">fitting room<span class="tw-pos">noun phrase</span></div></div>
+    <div class="tri-wrap">
+      <input class="tri" data-answer="примірювальна,кімната для примірки" placeholder="переклад…">
+      <div class="tr-fb"></div>
+    </div>
+  </div>
+
+  <div class="tc">
+    <div><div class="tw">checkout<span class="tw-pos">noun</span></div></div>
+    <div class="tri-wrap">
+      <input class="tri" data-answer="каса,каса в супермаркеті" placeholder="переклад…">
+      <div class="tr-fb"></div>
+    </div>
+  </div>
+
+  <div class="tc">
+    <div><div class="tw">discount<span class="tw-pos">noun</span></div></div>
+    <div class="tri-wrap">
+      <input class="tri" data-answer="знижка" placeholder="переклад…">
+      <div class="tr-fb"></div>
+    </div>
+  </div>
+
+  <div class="tc">
+    <div><div class="tw">cashier<span class="tw-pos">noun</span></div></div>
+    <div class="tri-wrap">
+      <input class="tri" data-answer="касир" placeholder="переклад…">
+      <div class="tr-fb"></div>
+    </div>
+  </div>
+
+  <div class="tc">
+    <div><div class="tw">second-hand<span class="tw-pos">adjective</span></div></div>
+    <div class="tri-wrap">
+      <input class="tri" data-answer="вживаний,з других рук,секонд-хенд" placeholder="переклад…">
+      <div class="tr-fb"></div>
+    </div>
+  </div>
+
+  <div class="tc">
+    <div><div class="tw">on sale<span class="tw-pos">phrase</span></div></div>
+    <div class="tri-wrap">
+      <input class="tri" data-answer="у продажу,зі знижкою,на розпродажу" placeholder="переклад…">
+      <div class="tr-fb"></div>
+    </div>
+  </div>
+
+  <div class="tc">
+    <div><div class="tw">save up<span class="tw-pos">phrasal verb</span></div></div>
+    <div class="tri-wrap">
+      <input class="tri" data-answer="збирати гроші,копити,відкладати гроші" placeholder="переклад…">
+      <div class="tr-fb"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PART 3 · GRAMMAR: DETERMINERS ══════════ -->
+<div class="sh blue">
+  <div class="sn">PART 03</div>
+  <div class="st">Grammar — Determiners</div>
+  <div class="sb">8 pts</div>
+</div>
+<div class="sec-body">
+  <div class="sd">📖 Check the grammar reference for determiners in your textbook. Choose the correct determiner to complete each sentence. Think carefully about countable/uncountable nouns and positive/negative meaning.</div>
+
+  <div class="qc" id="g1">
+    <div class="qn">Question 21</div>
+    <div class="qt">I don't have ___ money left — I spent it all at the shopping mall.</div>
+    <div class="opts" data-correct="b">
+      <label class="opt"><input type="radio" name="g1" value="a"><span class="od"></span>some</label>
+      <label class="opt"><input type="radio" name="g1" value="b"><span class="od"></span>any</label>
+      <label class="opt"><input type="radio" name="g1" value="c"><span class="od"></span>much</label>
+      <label class="opt"><input type="radio" name="g1" value="d"><span class="od"></span>many</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="g2">
+    <div class="qn">Question 22</div>
+    <div class="qt">There are ___ good shops in this area — maybe five or six worth visiting.</div>
+    <div class="opts" data-correct="c">
+      <label class="opt"><input type="radio" name="g2" value="a"><span class="od"></span>a little</label>
+      <label class="opt"><input type="radio" name="g2" value="b"><span class="od"></span>much</label>
+      <label class="opt"><input type="radio" name="g2" value="c"><span class="od"></span>a few</label>
+      <label class="opt"><input type="radio" name="g2" value="d"><span class="od"></span>any</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="g3">
+    <div class="qn">Question 23</div>
+    <div class="qt">She spent ___ time looking for the perfect dress — nearly three hours!</div>
+    <div class="opts" data-correct="d">
+      <label class="opt"><input type="radio" name="g3" value="a"><span class="od"></span>many</label>
+      <label class="opt"><input type="radio" name="g3" value="b"><span class="od"></span>a few</label>
+      <label class="opt"><input type="radio" name="g3" value="c"><span class="od"></span>some</label>
+      <label class="opt"><input type="radio" name="g3" value="d"><span class="od"></span>a lot of</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="g4">
+    <div class="qn">Question 24</div>
+    <div class="qt">___ item in the store was reduced by at least 20% during the sale.</div>
+    <div class="opts" data-correct="a">
+      <label class="opt"><input type="radio" name="g4" value="a"><span class="od"></span>Every</label>
+      <label class="opt"><input type="radio" name="g4" value="b"><span class="od"></span>All</label>
+      <label class="opt"><input type="radio" name="g4" value="c"><span class="od"></span>Both</label>
+      <label class="opt"><input type="radio" name="g4" value="d"><span class="od"></span>Each</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="g5">
+    <div class="qn">Question 25</div>
+    <div class="qt">___ of the shops on the high street accept contactless payment now.</div>
+    <div class="opts" data-correct="d">
+      <label class="opt"><input type="radio" name="g5" value="a"><span class="od"></span>Each</label>
+      <label class="opt"><input type="radio" name="g5" value="b"><span class="od"></span>Every</label>
+      <label class="opt"><input type="radio" name="g5" value="c"><span class="od"></span>Either</label>
+      <label class="opt"><input type="radio" name="g5" value="d"><span class="od"></span>All</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="g6">
+    <div class="qn">Question 26</div>
+    <div class="qt">Can I have ___ information about the return policy, please?</div>
+    <div class="opts" data-correct="b">
+      <label class="opt"><input type="radio" name="g6" value="a"><span class="od"></span>any</label>
+      <label class="opt"><input type="radio" name="g6" value="b"><span class="od"></span>some</label>
+      <label class="opt"><input type="radio" name="g6" value="c"><span class="od"></span>much</label>
+      <label class="opt"><input type="radio" name="g6" value="d"><span class="od"></span>a few</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="g7">
+    <div class="qn">Question 27</div>
+    <div class="qt">___ of the assistants helped me — none of them even looked at me!</div>
+    <div class="opts" data-correct="c">
+      <label class="opt"><input type="radio" name="g7" value="a"><span class="od"></span>Some</label>
+      <label class="opt"><input type="radio" name="g7" value="b"><span class="od"></span>Any</label>
+      <label class="opt"><input type="radio" name="g7" value="c"><span class="od"></span>None</label>
+      <label class="opt"><input type="radio" name="g7" value="d"><span class="od"></span>Each</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="g8">
+    <div class="qn">Question 28</div>
+    <div class="qt">I tried on ___ jackets, but neither of them fitted properly.</div>
+    <div class="opts" data-correct="a">
+      <label class="opt"><input type="radio" name="g8" value="a"><span class="od"></span>both</label>
+      <label class="opt"><input type="radio" name="g8" value="b"><span class="od"></span>all</label>
+      <label class="opt"><input type="radio" name="g8" value="c"><span class="od"></span>every</label>
+      <label class="opt"><input type="radio" name="g8" value="d"><span class="od"></span>each</label>
+    </div>
+    <div class="fb"></div>
+  </div>
+</div>
+
+<!-- ══════════ PART 4 · PHRASES WITH ANY ══════════ -->
+<div class="sh purple">
+  <div class="sn">PART 04</div>
+  <div class="st">Phrases with ANY — Fill in the Gap</div>
+  <div class="sb">5 pts</div>
+</div>
+<div class="sec-body">
+  <div class="sd">📖 Find the "Phrases with any" section in your textbook. Complete each sentence with the correct phrase: <strong>anywhere · anything · anyone · anytime · anyway</strong></div>
+
+  <div class="word-bank">
+    <span class="wb-word">anywhere</span>
+    <span class="wb-word">anything</span>
+    <span class="wb-word">anyone</span>
+    <span class="wb-word">anytime</span>
+    <span class="wb-word">anyway</span>
+  </div>
+
+  <div class="fc" id="a1">
+    <div class="qn">Question 29</div>
+    <div class="ft">Is there <input class="fi" data-answer="anywhere" placeholder="…"> good to shop near here? We're looking for a sports shop.</div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fc" id="a2">
+    <div class="qn">Question 30</div>
+    <div class="ft">She said she didn't want to buy <input class="fi" data-answer="anything" placeholder="…"> today — she was just browsing.</div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fc" id="a3">
+    <div class="qn">Question 31</div>
+    <div class="ft">Does <input class="fi" data-answer="anyone" placeholder="…"> know where the fitting rooms are in this department store?</div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fc" id="a4">
+    <div class="qn">Question 32</div>
+    <div class="ft">You can return the item <input class="fi" data-answer="anytime" placeholder="…"> within 30 days — just bring your receipt.</div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="fc" id="a5">
+    <div class="qn">Question 33</div>
+    <div class="ft">The shop was closed. <input class="fi" data-answer="anyway" placeholder="…">, we found what we needed online in the end.</div>
+    <div class="fb"></div>
+  </div>
+</div>
+
+<!-- ══════════ PART 5 · READING + GAP FILL ══════════ -->
+<div class="sh green">
+  <div class="sn">PART 05</div>
+  <div class="st">Reading — Shopping: Teen Trends</div>
+  <div class="sb">7 pts</div>
+</div>
+<div class="sec-body">
+  <div class="sd">📖 Read the text (based on the reading in Topic 7) and fill in the gaps using the words from the box below. Use each word ONCE only.</div>
+
+  <div class="word-bank">
+    <span class="wb-word">discount</span>
+    <span class="wb-word">brand</span>
+    <span class="wb-word">second-hand</span>
+    <span class="wb-word">online</span>
+    <span class="wb-word">organic</span>
+    <span class="wb-word">saving up</span>
+    <span class="wb-word">bargain</span>
+  </div>
+
+  <div class="rbox">
+    <div class="rbox-title">🛍️ Shopping: Teen Trends</div>
+    <div class="rbox-tag">Based on the reading text from Topic 7 · Fill in the gaps as you read</div>
+    <div class="rbox-text">
+      More and more teenagers are choosing to shop (1) <input class="fi fi-lg gap-input" id="gap1" data-answer="online" placeholder="…"> rather than visiting physical shops. It's fast, convenient, and you can often find a (2) <input class="fi fi-lg gap-input" id="gap2" data-answer="bargain" placeholder="…"> — something much cheaper than you'd pay in a regular store.
+      <br><br>
+      However, not all teens care only about price. Some prefer to buy a specific (3) <input class="fi fi-lg gap-input" id="gap3" data-answer="brand" placeholder="…">, even if it costs more. They feel that the quality is better and that it says something about who they are.
+      <br><br>
+      Meanwhile, environmental awareness is growing. A number of teenagers now prefer to buy (4) <input class="fi fi-lg gap-input" id="gap4" data-answer="second-hand" placeholder="…"> clothes from charity shops or apps like Vinted. Others choose (5) <input class="fi fi-lg gap-input" id="gap5" data-answer="organic" placeholder="…"> food, even though it tends to be more expensive.
+      <br><br>
+      Many teens can't afford expensive items, so they get a (6) <input class="fi fi-lg gap-input" id="gap6" data-answer="discount" placeholder="…"> using student cards. Others are simply (7) <input class="fi fi-lg gap-input" id="gap7" data-answer="saving up" placeholder="…"> for something special — slowly putting money aside every week until they can afford it.
+    </div>
+  </div>
+  <div class="fb" id="gap-fb"></div>
+</div>
+
+<!-- ══════════ PART 6 · TRUE / FALSE ══════════ -->
+<div class="sh gold">
+  <div class="sn">PART 06</div>
+  <div class="st">True or False? — Shopping Statements</div>
+  <div class="sb">5 pts</div>
+</div>
+<div class="sec-body">
+  <div class="sd">📖 Use your knowledge from the reading text in Topic 7. Decide if each statement is TRUE or FALSE.</div>
+
+  <div class="qc" id="tf1">
+    <div class="qn">Question 41</div>
+    <div class="qt">A "fitting room" is a place in a shop where you can try clothes on before buying them.</div>
+    <div class="tf-opts" data-correct="T">
+      <label class="tf-opt"><input type="radio" name="tf1" value="T"><span>✓ True</span></label>
+      <label class="tf-opt"><input type="radio" name="tf1" value="F"><span>✗ False</span></label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="tf2">
+    <div class="qn">Question 42</div>
+    <div class="qt">If something is "out of stock", you can buy it immediately in the shop.</div>
+    <div class="tf-opts" data-correct="F">
+      <label class="tf-opt"><input type="radio" name="tf2" value="T"><span>✓ True</span></label>
+      <label class="tf-opt"><input type="radio" name="tf2" value="F"><span>✗ False</span></label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="tf3">
+    <div class="qn">Question 43</div>
+    <div class="qt">"Window shopping" means buying a lot of things through a shop window online.</div>
+    <div class="tf-opts" data-correct="F">
+      <label class="tf-opt"><input type="radio" name="tf3" value="T"><span>✓ True</span></label>
+      <label class="tf-opt"><input type="radio" name="tf3" value="F"><span>✗ False</span></label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="tf4">
+    <div class="qn">Question 44</div>
+    <div class="qt">You usually need a receipt if you want to get a refund from a shop.</div>
+    <div class="tf-opts" data-correct="T">
+      <label class="tf-opt"><input type="radio" name="tf4" value="T"><span>✓ True</span></label>
+      <label class="tf-opt"><input type="radio" name="tf4" value="F"><span>✗ False</span></label>
+    </div>
+    <div class="fb"></div>
+  </div>
+
+  <div class="qc" id="tf5">
+    <div class="qn">Question 45</div>
+    <div class="qt">A "cashier" is the person who serves you and takes your payment in a shop.</div>
+    <div class="tf-opts" data-correct="T">
+      <label class="tf-opt"><input type="radio" name="tf5" value="T"><span>✓ True</span></label>
+      <label class="tf-opt"><input type="radio" name="tf5" value="F"><span>✗ False</span></label>
+    </div>
+    <div class="fb"></div>
+  </div>
+</div>
+
+<!-- ══════════ PART 7 · AI VOCAB EXPLAIN ══════════ -->
+<div class="sh dark">
+  <div class="sn">PART 07</div>
+  <div class="st">Explain in English — AI Vocabulary Check</div>
+  <div class="sb">5 pts · 🤖 AI</div>
+</div>
+<div class="sec-body">
+  <div class="sd">📖 Find these words in Topic 7 of your textbook. Explain each word IN ENGLISH — no Ukrainian translation! Even an approximate explanation earns 1 point. 🤖 AI will check your answer automatically.</div>
+
+  <div class="vc" id="v1">
+    <div class="ai-b">🤖 AI</div>
+    <div class="qn">Question 46</div>
+    <div class="v-word">bargain</div>
+    <div class="v-pos">noun</div>
+    <div class="v-prompt">Explain what this word means in English:</div>
+    <textarea class="v-ta" id="v1-ans" placeholder="e.g. A bargain is something you buy…"></textarea>
+    <div class="ai-st" id="v1-st"></div>
+  </div>
+
+  <div class="vc" id="v2">
+    <div class="ai-b">🤖 AI</div>
+    <div class="qn">Question 47</div>
+    <div class="v-word">refund</div>
+    <div class="v-pos">noun</div>
+    <div class="v-prompt">Explain what this word means in English:</div>
+    <textarea class="v-ta" id="v2-ans" placeholder="e.g. A refund is when…"></textarea>
+    <div class="ai-st" id="v2-st"></div>
+  </div>
+
+  <div class="vc" id="v3">
+    <div class="ai-b">🤖 AI</div>
+    <div class="qn">Question 48</div>
+    <div class="v-word">checkout</div>
+    <div class="v-pos">noun</div>
+    <div class="v-prompt">Explain what this word means in English:</div>
+    <textarea class="v-ta" id="v3-ans" placeholder="e.g. The checkout is the place where…"></textarea>
+    <div class="ai-st" id="v3-st"></div>
+  </div>
+
+  <div class="vc" id="v4">
+    <div class="ai-b">🤖 AI</div>
+    <div class="qn">Question 49</div>
+    <div class="v-word">second-hand</div>
+    <div class="v-pos">adjective</div>
+    <div class="v-prompt">Explain what this word means in English:</div>
+    <textarea class="v-ta" id="v4-ans" placeholder="e.g. Second-hand means the item…"></textarea>
+    <div class="ai-st" id="v4-st"></div>
+  </div>
+
+  <div class="vc" id="v5">
+    <div class="ai-b">🤖 AI</div>
+    <div class="qn">Question 50</div>
+    <div class="v-word">window shopping</div>
+    <div class="v-pos">noun phrase</div>
+    <div class="v-prompt">Explain what this phrase means in English:</div>
+    <textarea class="v-ta" id="v5-ans" placeholder="e.g. Window shopping is when you…"></textarea>
+    <div class="ai-st" id="v5-st"></div>
+  </div>
+</div>
+
+<!-- STUDENT FORM -->
+<div class="sbox">
+  <div class="sbox-title">✏️ Введи своє ім'я перед відправкою</div>
+  <div class="srow">
+    <div class="sf">
+      <label class="sl">Ім'я та прізвище</label>
+      <input type="text" id="sName" class="si" placeholder="напр. Олена Коваленко">
+    </div>
+    <div class="sf">
+      <label class="sl">Клас</label>
+      <input type="text" id="sClass" class="si" placeholder="напр. 10-А">
+    </div>
+  </div>
+  <div id="nwarn">⚠️ Будь ласка, введи своє ім'я.</div>
+</div>
+
+<div class="br">
+  <button class="btn btn-p" onclick="submitTest()">Перевірити &amp; Надіслати</button>
+  <button class="btn btn-s" onclick="resetTest()">Скинути</button>
+</div>
+
+<div id="results">
+  <div class="rt">
+    <div class="sc-big" id="sPct">0%</div>
+    <div class="sc-sub" id="sFrac">0 / 50</div>
+    <div class="rt-title" id="rTitle"></div>
+    <div class="rt-note" id="rNote"></div>
+    <div class="rg">
+      <div class="rc"><div class="rc-n" id="rC">0</div><div class="rc-l">Correct</div></div>
+      <div class="rc"><div class="rc-n" id="rW">0</div><div class="rc-l">Wrong</div></div>
+      <div class="rc"><div class="rc-n" id="rS">0</div><div class="rc-l">Skipped</div></div>
+      <div class="rc"><div class="rc-n" id="rAI">0/5</div><div class="rc-l">AI words</div></div>
+      <div class="rc"><div class="rc-n" id="rGap">0/7</div><div class="rc-l">Gap fill</div></div>
+    </div>
+    <div class="sm-msg" id="smMsg"></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+const TOTAL = 50;
+const FORMSPREE_ID = 'mykdvyqn';
+let answered = new Set();
+let aiScores = {};
+
+document.getElementById('pTotal').textContent = TOTAL;
+function upProg() {
+  document.getElementById('pCount').textContent = answered.size;
+  document.getElementById('pFill').style.width = (answered.size / TOTAL * 100) + '%';
+}
+
+// track MCQ & TF
+document.querySelectorAll('.opts input[type="radio"], .tf-opts input[type="radio"]').forEach(r =>
+  r.addEventListener('change', () => { answered.add(r.closest('[id]').id); upProg(); })
+);
+// track fill-in
+document.querySelectorAll('.fi, .gap-input').forEach(i =>
+  i.addEventListener('input', () => {
+    const key = i.id || ('fi_' + Math.random());
+    if (i.value.trim()) answered.add(i.id || key); else answered.delete(i.id || key);
+    upProg();
+  })
+);
+// track translation
+document.querySelectorAll('.tri').forEach((inp, idx) =>
+  inp.addEventListener('input', () => {
+    if (inp.value.trim()) answered.add('tr' + idx); else answered.delete('tr' + idx);
+    upProg();
+  })
+);
+// track AI
+document.querySelectorAll('.v-ta').forEach(t =>
+  t.addEventListener('input', () => {
+    const c = t.closest('[id]');
+    if (t.value.trim().length > 4) answered.add(c.id); else answered.delete(c.id);
+    upProg();
+  })
+);
+
+// ── Translation check (Ukrainian keywords) ──────────────
+const trAnswers = [
+  ['вигідн','угод','знахідк','дешево'],
+  ['чек','квитанц'],
+  ['повернен','відшкодуван'],
+  ['примірювальн','примірки','кімната для'],
+  ['каса'],
+  ['знижк'],
+  ['касир'],
+  ['вживан','друг','секонд'],
+  ['продажу','знижк','розпродаж'],
+  ['збирати','копит','відкладати','накопич']
+];
+const trModel = ['вигідна покупка','чек / квитанція','повернення грошей','примірювальна','каса','знижка','касир','вживаний','у продажу / зі знижкою','копити гроші'];
+
+function checkTr(val, kws) {
+  const v = val.toLowerCase();
+  return kws.some(k => v.includes(k));
+}
+
+// ── AI vocab ──────────────────────────────────────────────
+const vocabWords = {
+  v1: 'bargain',
+  v2: 'refund',
+  v3: 'checkout',
+  v4: 'second-hand',
+  v5: 'window shopping'
+};
+
+async function checkAI(id, word, expl) {
+  const st = document.getElementById(id + '-st');
+  const ta = document.getElementById(id + '-ans');
+  if (!expl || expl.trim().length < 5) {
+    st.className = 'ai-st err'; st.textContent = '✗ No explanation provided.'; aiScores[id] = 0; return;
+  }
+  st.className = 'ai-st chk'; st.textContent = '🤖 AI is checking your explanation…';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 130,
+        system: `You are a friendly English teacher checking a B1-level student's explanation of a shopping vocabulary word. The student must explain the word IN ENGLISH only. Respond ONLY with valid JSON: {"score": 0 or 1, "feedback": "up to 15 words of encouraging English feedback"}. Score 1 if the explanation shows any understanding of the core meaning, even if simple. Score 0 only if completely wrong or empty.`,
+        messages: [{ role: 'user', content: `Word: "${word}"\nStudent's explanation: "${expl}"` }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.[0]?.text || '{}';
+    const result = JSON.parse(text.replace(/```json|```/g,'').trim());
+    aiScores[id] = result.score || 0;
+    ta.className = 'v-ta ' + (result.score ? 'correct' : 'wrong');
+    st.className = 'ai-st ' + (result.score ? 'ok' : 'err');
+    st.textContent = (result.score ? '✓ ' : '✗ ') + (result.feedback || (result.score ? 'Great explanation!' : 'Try to be more specific.'));
+  } catch {
+    const kw = {
+      bargain: ['cheap','low price','less money','deal','good price','save'],
+      refund: ['money back','return','pay back','get money','store returns'],
+      checkout: ['pay','payment','cashier','till','buy','purchase'],
+      'second-hand': ['used','not new','someone else','owned before','pre-owned'],
+      'window shopping': ['look','browse','not buy','just looking','without buying']
+    };
+    const keys = kw[word] || [];
+    const e = expl.toLowerCase();
+    const sc = keys.some(k => e.includes(k)) ? 1 : 0;
+    aiScores[id] = sc;
+    ta.className = 'v-ta ' + (sc ? 'correct' : 'wrong');
+    st.className = 'ai-st ' + (sc ? 'ok' : 'err');
+    st.textContent = sc ? '✓ Good — your explanation captures the key meaning!' : '✗ Try to describe the core meaning more clearly.';
+  }
+}
+
+// ── Submit ────────────────────────────────────────────────
+async function submitTest() {
+  const name = document.getElementById('sName').value.trim();
+  const cls  = document.getElementById('sClass').value.trim();
+  if (!name) {
+    document.getElementById('nwarn').style.display = 'block';
+    document.getElementById('sName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  document.getElementById('nwarn').style.display = 'none';
+
+  let correct = 0, wrong = 0, skipped = 0;
+
+  // MCQ (Parts 1, 3)
+  document.querySelectorAll('.qc .opts').forEach(opts => {
+    const card = opts.closest('.qc');
+    const cv = opts.dataset.correct;
+    const sel = card.querySelector('input[type="radio"]:checked');
+    const fb = card.querySelector('.fb');
+    card.querySelectorAll('.opt').forEach(o => o.classList.remove('correct','wrong'));
+    if (!sel) {
+      skipped++;
+      fb.textContent = '⚠️ Not answered.'; fb.className = 'fb show err';
+    } else {
+      const sopt = sel.closest('.opt');
+      if (sel.value === cv) {
+        sopt.classList.add('correct'); correct++;
+        fb.textContent = '✓ Correct!'; fb.className = 'fb show ok';
+      } else {
+        sopt.classList.add('wrong'); wrong++;
+        card.querySelectorAll('.opt').forEach(o => { if (o.querySelector('input').value === cv) o.classList.add('correct'); });
+        fb.textContent = `✗ Incorrect. Correct: (${cv.toUpperCase()}).`; fb.className = 'fb show err';
+      }
+    }
+  });
+
+  // True / False (Part 6)
+  document.querySelectorAll('.qc .tf-opts').forEach(opts => {
+    const card = opts.closest('.qc');
+    const cv = opts.dataset.correct;
+    const sel = card.querySelector('input[type="radio"]:checked');
+    const fb = card.querySelector('.fb');
+    card.querySelectorAll('.tf-opt').forEach(o => o.classList.remove('correct','wrong'));
+    if (!sel) {
+      skipped++;
+      fb.textContent = '⚠️ Not answered.'; fb.className = 'fb show err';
+    } else {
+      const sopt = sel.closest('.tf-opt');
+      if (sel.value === cv) {
+        sopt.classList.add('correct'); correct++;
+        fb.textContent = '✓ Correct!'; fb.className = 'fb show ok';
+      } else {
+        sopt.classList.add('wrong'); wrong++;
+        card.querySelectorAll('.tf-opt').forEach(o => { if (o.querySelector('input').value === cv) o.classList.add('correct'); });
+        fb.textContent = `✗ The correct answer is ${cv === 'T' ? 'TRUE' : 'FALSE'}.`; fb.className = 'fb show err';
+      }
+    }
+  });
+
+  // Translations (Part 2)
+  document.querySelectorAll('.tri').forEach((inp, idx) => {
+    const val = inp.value.trim();
+    const kws = trAnswers[idx] || [];
+    const fb = inp.closest('.tri-wrap')?.querySelector('.tr-fb');
+    if (!val) {
+      skipped++; inp.classList.remove('correct','wrong');
+    } else if (checkTr(val, kws)) {
+      inp.classList.add('correct'); inp.classList.remove('wrong'); correct++;
+      if (fb) { fb.textContent = '✓ Правильно!'; fb.className = 'tr-fb show ok'; }
+    } else {
+      inp.classList.add('wrong'); inp.classList.remove('correct'); wrong++;
+      if (fb) { fb.textContent = `✗ Зразок: ${trModel[idx]}`; fb.className = 'tr-fb show err'; }
+    }
+  });
+
+  // Fill-in Parts 4 (any-phrases)
+  document.querySelectorAll('.fi:not(.gap-input)').forEach(inp => {
+    const ans = inp.dataset.answer?.toLowerCase().trim();
+    if (!ans) return;
+    const val = inp.value.toLowerCase().trim();
+    const card = inp.closest('[id]');
+    const fb = card?.querySelector('.fb');
+    const alts = ans.split('/').map(a => a.trim());
+    if (!val) {
+      skipped++; inp.classList.remove('correct','wrong');
+    } else if (alts.some(a => val === a)) {
+      inp.classList.add('correct'); inp.classList.remove('wrong'); correct++;
+      if (fb) { fb.textContent = '✓ Correct!'; fb.className = 'fb show ok'; }
+    } else {
+      inp.classList.add('wrong'); inp.classList.remove('correct'); wrong++;
+      if (fb) { fb.textContent = `✗ Model answer: "${inp.dataset.answer}"`; fb.className = 'fb show err'; }
+    }
+  });
+
+  // Gap fill (Part 5)
+  let gapC = 0;
+  const gapFb = document.getElementById('gap-fb');
+  for (let i = 1; i <= 7; i++) {
+    const inp = document.getElementById('gap' + i);
+    if (!inp) continue;
+    const ans = inp.dataset.answer.toLowerCase().trim();
+    const val = inp.value.toLowerCase().trim();
+    if (!val) { skipped++; inp.classList.remove('correct','wrong'); }
+    else if (val === ans || ans.includes(val)) {
+      inp.classList.add('correct'); inp.classList.remove('wrong'); correct++; gapC++;
+    } else {
+      inp.classList.add('wrong'); inp.classList.remove('correct'); wrong++;
+      inp.title = '✓ ' + inp.dataset.answer;
+    }
+  }
+  if (gapFb) {
+    if (gapC === 7) { gapFb.textContent = '✓ All 7 gaps correct! Excellent!'; gapFb.className = 'fb show ok'; }
+    else { gapFb.textContent = `✗ ${7 - gapC} gap(s) incorrect. Hover red boxes to see correct answers.`; gapFb.className = 'fb show err'; }
+  }
+
+  // AI vocab (Part 7)
+  const aiPs = Object.entries(vocabWords).map(([id, w]) =>
+    checkAI(id, w, document.getElementById(id + '-ans').value.trim())
+  );
+  await Promise.all(aiPs);
+
+  const aiTotal = Object.values(aiScores).reduce((a,b) => a+b, 0);
+  correct += aiTotal;
+  wrong += (5 - aiTotal);
+
+  const pct = Math.round(correct / TOTAL * 100);
+  document.getElementById('sPct').textContent = pct + '%';
+  document.getElementById('sFrac').textContent = `${correct} / ${TOTAL}`;
+  document.getElementById('rC').textContent = correct;
+  document.getElementById('rW').textContent = wrong;
+  document.getElementById('rS').textContent = skipped;
+  document.getElementById('rAI').textContent = aiTotal + '/5';
+  document.getElementById('rGap').textContent = gapC + '/7';
+
+  let title, note;
+  if (pct >= 90) { title = '🏆 Excellent!'; note = 'Outstanding! You have mastered the vocabulary and grammar of Topic 7. Well done!'; }
+  else if (pct >= 75) { title = '👏 Very Good!'; note = 'Great work! Review the determiners and any-phrases to get a perfect score next time.'; }
+  else if (pct >= 60) { title = '👍 Good Effort!'; note = 'You\'re on the right track! Revise the vocabulary list on the last page of Topic 7.'; }
+  else { title = '📚 Keep Going!'; note = 'Open your textbook and revise Topic 7 carefully, then try again. You can do this!'; }
+
+  document.getElementById('rTitle').textContent = title;
+  document.getElementById('rNote').textContent = note;
+  const panel = document.getElementById('results');
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  sendResults(name, cls, correct, wrong, skipped, pct, aiTotal, gapC);
+}
+
+async function sendResults(name, cls, correct, wrong, skipped, pct, aiTotal, gapC) {
+  const msg = document.getElementById('smMsg');
+  msg.style.display = 'block'; msg.className = 'sm-msg sending';
+  msg.textContent = '📤 Sending results to your teacher…';
+
+  const now = new Date().toLocaleString('uk-UA');
+  const trInputs = document.querySelectorAll('.tri');
+  const trWords = ['bargain','receipt','refund','fitting room','checkout','discount','cashier','second-hand','on sale','save up'];
+  const trSum = trWords.map((w,i) => `${w}: "${trInputs[i]?.value||'—'}"`).join(' | ');
+  const aiSum = Object.entries(vocabWords).map(([id,w]) =>
+    `${w}: "${(document.getElementById(id+'-ans').value||'—').substring(0,60)}" [${aiScores[id]?'✓':'✗'}]`
+  ).join(' | ');
+
+  try {
+    const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name, class: cls || '—',
+        score: `${correct}/50 (${pct}%)`,
+        ai_vocab: `${aiTotal}/5`,
+        gap_fill: `${gapC}/7`,
+        correct, wrong, skipped,
+        grade: pct>=90?'Відмінно':pct>=75?'Добре':pct>=60?'Задовільно':'Потребує роботи',
+        translations: trSum,
+        ai_explanations: aiSum,
+        date: now,
+        _subject: `🛍️ GET200 Topic 7 Shopping — ${name} — ${pct}%`,
+      })
+    });
+    msg.className = res.ok ? 'sm-msg sent' : 'sm-msg error';
+    msg.textContent = res.ok ? '✅ Results sent to your teacher!' : '⚠️ Could not send. Please screenshot your results.';
+  } catch {
+    msg.className = 'sm-msg error';
+    msg.textContent = '⚠️ Could not send automatically. Please screenshot your results.';
+  }
+}
+
+function resetTest() {
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  document.querySelectorAll('.fi, .gap-input').forEach(i => { i.value=''; i.classList.remove('correct','wrong'); i.title=''; });
+  document.querySelectorAll('.tri').forEach(i => { i.value=''; i.className='tri'; });
+  document.querySelectorAll('.tr-fb').forEach(f => { f.textContent=''; f.className='tr-fb'; });
+  document.querySelectorAll('.v-ta').forEach(t => { t.value=''; t.className='v-ta'; });
+  document.querySelectorAll('.ai-st').forEach(s => { s.className='ai-st'; s.textContent=''; });
+  document.querySelectorAll('.opt').forEach(o => o.classList.remove('correct','wrong'));
+  document.querySelectorAll('.tf-opt').forEach(o => o.classList.remove('correct','wrong'));
+  document.querySelectorAll('.fb').forEach(f => { f.textContent=''; f.className='fb'; });
+  document.getElementById('results').style.display='none';
+  document.getElementById('smMsg').style.display='none';
+  document.getElementById('sName').value='';
+  document.getElementById('sClass').value='';
+  document.getElementById('nwarn').style.display='none';
+  aiScores={}; answered.clear(); upProg();
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+upProg();
+</script>
+</body>
+</html>
